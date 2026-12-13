@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ROUTES } from '@/lib/constants/routes';
+import { FITUR } from '@/lib/constants/fitur';
 import { Icon } from '../common/Icon';
 import { Logo } from '../common/Logo';
 import { IconButton } from '../common/Button';
@@ -34,7 +35,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ menungguSurat, onNavigate, onC
       label: 'PELAYANAN',
       items: [
         { label: 'Data Jemaat', href: ROUTES.DASHBOARD.JEMAAT, icon: 'people', isActive: under(ROUTES.DASHBOARD.JEMAAT) },
-        { label: 'Permohonan Surat', href: ROUTES.DASHBOARD.SURAT, icon: 'file-earmark-text', isActive: under(ROUTES.DASHBOARD.SURAT), badge: menungguSurat },
+        ...(FITUR.LAYANAN_SURAT
+          ? [{ label: 'Permohonan Surat', href: ROUTES.DASHBOARD.SURAT, icon: 'file-earmark-text', isActive: under(ROUTES.DASHBOARD.SURAT), badge: menungguSurat }]
+          : []),
       ],
     },
     {

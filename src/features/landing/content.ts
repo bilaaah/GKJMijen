@@ -10,7 +10,6 @@ export const GEREJA = {
   alamat: 'Jl. Raya Semarang-Boja, Mijen, Kec. Mijen, Kota Semarang, Jawa Tengah 50215',
   telp: '(024) 7711150',
   email: 'gkjmijensemarang@gmail.com',
-  jumlahUmat: 5000,
   sosmed: [
     { label: 'Instagram @gkj_mijensemarang', icon: 'instagram', href: 'https://www.instagram.com/gkj_mijensemarang' },
     { label: 'Facebook GKJ Mijen Semarang', icon: 'facebook', href: 'https://www.facebook.com/search/top?q=GKJ%20Mijen%20Semarang' },
@@ -33,6 +32,49 @@ export const TENTANG = {
     'Gereja Kristen Jawa (GKJ) Mijen merupakan bagian dari persekutuan Sinode Gereja-gereja Kristen Jawa di lingkup Klasis Semarang Barat yang telah bertumbuh sejak didewasakan dari GKJ Karangayu pada tahun 1997. Hadir sebagai rumah bersama bagi umat untuk bertumbuh dalam iman, kasih, dan pengharapan kepada Tuhan Yesus Kristus, GKJ Mijen merangkul setiap generasi, mulai dari anak, remaja dan pemuda (Korempa), dewasa, hingga adiyuswo, dalam kehangatan keluarga Allah.',
     'Berlandaskan semangat "Menjadi Gereja yang Berakar", kehidupan bergereja dihidupi melalui ibadah yang berpusat pada Firman Tuhan, kebersamaan Persekutuan Blok dan pepanthan, hingga berbagai pelayanan diakonia dan aksi sosial. Dengan tangan terbuka, GKJ Mijen terus berkomitmen menghadirkan gereja yang harmonis, peduli terhadap keutuhan ciptaan, serta menjadi berkat nyata bagi jemaat dan masyarakat sekitar.',
   ],
+};
+
+/**
+ * Statistik warga jemaat. Cukup ubah angka laki-laki / perempuan per kelompok;
+ * subtotal, total keseluruhan, dan persentase dihitung otomatis di halaman.
+ */
+export const STATISTIK_JEMAAT = {
+  diperbarui: 'Desember 2026',
+  kelompok: [
+    { id: 'dewasa', label: 'Dewasa', ikon: 'person-standing', laki: 111, perempuan: 160 },
+    { id: 'anak', label: 'Anak', ikon: 'balloon-heart', laki: 46, perempuan: 42 },
+  ],
+};
+
+/** Tiga pilar kehidupan bergereja (bagian "Pelayanan"). */
+export const PILAR = [
+  { judul: 'Ibadah & Firman', ikon: 'book', teks: 'Ibadah Minggu dalam bahasa Jawa dan Indonesia yang berpusat pada Firman Tuhan, terbuka bagi siapa saja.' },
+  { judul: 'Persekutuan', ikon: 'people', teks: 'Persekutuan Blok, pepanthan, dan kelompok usia dari anak, Korempa, dewasa, hingga adiyuswo.' },
+  { judul: 'Diakonia & Kepedulian', ikon: 'heart', teks: 'Pelayanan kasih, aksi sosial, dan kepedulian pada keutuhan ciptaan bagi jemaat dan masyarakat sekitar.' },
+];
+
+/**
+ * Pendeta & Majelis. DATA CONTOH: ganti nama dan peran sesuai yang sebenarnya.
+ * foto: isi dengan path di public/images (mis. '/images/pelayan/pdt-nama.jpg'),
+ * atau biarkan null untuk menampilkan foto kosong (siluet).
+ */
+export const PELAYAN: { nama: string; peran: string; foto: string | null }[] = [
+  { nama: 'Nama Pendeta', peran: 'Pendeta Jemaat', foto: null },
+  { nama: 'Nama Ketua Majelis', peran: 'Ketua Majelis', foto: null },
+  { nama: 'Nama Wakil Ketua', peran: 'Wakil Ketua Majelis', foto: null },
+  { nama: 'Nama Sekretaris', peran: 'Sekretaris Majelis', foto: null },
+  { nama: 'Nama Bendahara', peran: 'Bendahara Majelis', foto: null },
+];
+
+/** Lokasi gereja untuk peta (tanpa API key). */
+export const LOKASI = {
+  kueriPeta: 'GKJ Mijen Semarang',
+  get embed() {
+    return `https://www.google.com/maps?q=${encodeURIComponent(this.kueriPeta)}&output=embed`;
+  },
+  get tautan() {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(this.kueriPeta)}`;
+  },
 };
 
 /** Jadwal ibadah rutin mingguan. hari: 0 = Minggu, 1 = Senin, dst. */

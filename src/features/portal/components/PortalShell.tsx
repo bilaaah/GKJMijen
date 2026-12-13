@@ -7,14 +7,15 @@ import { Icon, LogoMark } from '@/components/common';
 import { LoadingSpinner, useToast } from '@/components/feedback';
 import { useData } from '@/lib/data';
 import { ROUTES } from '@/lib/constants/routes';
+import { FITUR } from '@/lib/constants/fitur';
 import { inisial } from '@/utils/formatters';
 
 const MENU = [
-  { href: ROUTES.PORTAL.ROOT, label: 'Dashboard', icon: 'house' },
-  { href: ROUTES.PORTAL.AJUKAN, label: 'Layanan Surat', icon: 'envelope-plus' },
-  { href: ROUTES.PORTAL.STATUS, label: 'Status', icon: 'clipboard-check' },
-  { href: ROUTES.PORTAL.PROFIL, label: 'Profil', icon: 'person' },
-];
+  { href: ROUTES.PORTAL.ROOT, label: 'Dashboard', icon: 'house', surat: false },
+  { href: ROUTES.PORTAL.AJUKAN, label: 'Layanan Surat', icon: 'envelope-plus', surat: true },
+  { href: ROUTES.PORTAL.STATUS, label: 'Status', icon: 'clipboard-check', surat: true },
+  { href: ROUTES.PORTAL.PROFIL, label: 'Profil', icon: 'person', surat: false },
+].filter((m) => FITUR.LAYANAN_SURAT || !m.surat);
 
 const isActive = (path: string, href: string) => (href === ROUTES.PORTAL.ROOT ? path === href : path.startsWith(href));
 

@@ -11,14 +11,18 @@ import { inisial } from '@/utils/formatters';
 
 export const SECTIONS = [
   { id: 'beranda', label: 'Beranda' },
+  { id: 'tentang', label: 'Tentang' },
   { id: 'jadwal', label: 'Jadwal' },
+  { id: 'pelayan', label: 'Pelayan' },
   { id: 'warta', label: 'Warta' },
   { id: 'siaran', label: 'Siaran' },
+  { id: 'lokasi', label: 'Lokasi' },
 ] as const;
 
 interface Props {
   active: string;
-  onLayananSurat: () => void;
+  /** Kosongkan untuk menyembunyikan menu Layanan Surat. */
+  onLayananSurat?: () => void;
 }
 
 /**
@@ -81,15 +85,17 @@ export const PublicNavbar: React.FC<Props> = ({ active, onLayananSurat }) => {
               {s.label}
             </a>
           ))}
-          <button
-            type="button"
-            onClick={() => {
-              setOpen(false);
-              onLayananSurat();
-            }}
-          >
-            Layanan Surat
-          </button>
+          {onLayananSurat && (
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                onLayananSurat();
+              }}
+            >
+              Layanan Surat
+            </button>
+          )}
           {!user && (
             <Link href={ROUTES.AUTH.LOGIN} className="btn btn-primary lp-login-m">
               Login

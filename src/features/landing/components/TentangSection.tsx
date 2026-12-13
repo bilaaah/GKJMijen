@@ -1,35 +1,9 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { prefersReducedMotion, useInView } from '@/hooks/useInView';
-import { GEREJA, TENTANG } from '../content';
-
-/** Angka yang naik perlahan dari 0 saat pertama kali terlihat. */
-function CountUp({ to }: { to: number }) {
-  const { ref, inView } = useInView<HTMLSpanElement>(0.5);
-  const [n, setN] = useState(0);
-
-  useEffect(() => {
-    if (!inView) return;
-    if (prefersReducedMotion()) return setN(to);
-    const durasi = 1600;
-    const mulai = performance.now();
-    let raf = 0;
-    const step = (t: number) => {
-      const p = Math.min(1, (t - mulai) / durasi);
-      setN(Math.round(to * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [inView, to]);
-
-  return (
-    <span ref={ref} aria-label={to.toLocaleString('id-ID')}>
-      {n.toLocaleString('id-ID')}
-    </span>
-  );
-}
+import { Icon } from '@/components/common';
+import { prefersReducedMotion } from '@/hooks/useInView';
+import { PILAR, TENTANG } from '../content';
 
 /** Foto yang miring 3D mengikuti kursor. Jika gkjmijen.png belum ada, pakai foto gedung. */
 function FotoTilt() {
@@ -79,10 +53,11 @@ function FotoTilt() {
 }
 
 export const TentangSection: React.FC = () => (
-  <>
-    <section id="tentang" className="lp-sec lp-about">
-      <div className="lp-wrap lp-about-in">
+  <section id="tentang" className="lp-sec lp-about">
+    <div className="lp-wrap">
+      <div className="lp-about-in">
         <div className="lp-about-tx">
+          <p className="lp-eyebrow">Tentang kami</p>
           <h2 className="lp-h2">Mengenal GKJ Mijen</h2>
           {TENTANG.paragraf.map((p, k) => (
             <p key={k}>{p}</p>
@@ -90,27 +65,21 @@ export const TentangSection: React.FC = () => (
         </div>
         <FotoTilt />
       </div>
-    </section>
 
-    <section className="lp-count" aria-label="Jumlah umat">
-      <div className="lp-aurora" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-      </div>
-      <div className="lp-floaters" aria-hidden="true">
-        {Array.from({ length: 14 }, (_, k) => (
-          <span
-            key={k}
-            style={{ '--x': `${(k * 37 + 7) % 100}%`, '--d': `${14 + (k % 5) * 3}s`, '--delay': `${-k * 2.3}s`, '--s': `${0.5 + (k % 4) * 0.25}` } as React.CSSProperties}
-          />
+      <div className="lp-pilar" aria-label="Pilar pelayanan">
+        {PILAR.map((p, k) => (
+          <article key={p.judul} className="lp-pilar-card">
+            <span className="lp-pilar-no" aria-hidden="true">
+              {String(k + 1).padStart(2, '0')}
+            </span>
+            <span className="lp-pilar-ic" aria-hidden="true">
+              <Icon name={p.ikon} />
+            </span>
+            <h3>{p.judul}</h3>
+            <p>{p.teks}</p>
+          </article>
         ))}
       </div>
-      <div className="lp-count-sheen" aria-hidden="true" />
-      <div className="lp-count-n">
-        <CountUp to={GEREJA.jumlahUmat} />
-      </div>
-      <div className="lp-count-l">Jumlah umat GKJ Mijen</div>
-    </section>
-  </>
+    </div>
+  </section>
 );

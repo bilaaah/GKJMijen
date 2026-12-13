@@ -4,14 +4,18 @@ import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useData } from '@/lib/data';
 import { ROUTES } from '@/lib/constants/routes';
+import { FITUR } from '@/lib/constants/fitur';
 import { PublicNavbar, SECTIONS } from './PublicNavbar';
 import { Hero } from './Hero';
 import { TentangSection } from './TentangSection';
+import { StatistikSection } from './StatistikSection';
 import { JadwalSection } from './JadwalSection';
+import { PelayanSection } from './PelayanSection';
 import { WartaSection } from './WartaSection';
 import { KeAtas, PublicFooter } from './LandingExtras';
 import { SiaranSection } from './SiaranSection';
 import { RenunganSection } from './RenunganSection';
+import { LokasiSection } from './LokasiSection';
 import { LoginPerluModal } from './LoginPerluModal';
 
 /** Halaman publik (UC01): bisa dibuka siapa saja tanpa login. */
@@ -34,10 +38,13 @@ export const LandingPage: React.FC = () => {
     return () => io.disconnect();
   }, []);
 
-  const layananSurat = () => {
-    if (!user) return setPerluLogin(true);
-    router.push(user.peran === 'pengurus' ? ROUTES.DASHBOARD.SURAT : ROUTES.PORTAL.AJUKAN);
-  };
+  // Hanya dipakai bila FITUR.LAYANAN_SURAT aktif
+  const layananSurat = FITUR.LAYANAN_SURAT
+    ? () => {
+        if (!user) return setPerluLogin(true);
+        router.push(user.peran === 'pengurus' ? ROUTES.DASHBOARD.SURAT : ROUTES.PORTAL.AJUKAN);
+      }
+    : undefined;
 
   return (
     <div className="lp">
@@ -48,14 +55,17 @@ export const LandingPage: React.FC = () => {
       <main>
         <Hero onAjukan={layananSurat} />
         <TentangSection />
+        <StatistikSection />
         <JadwalSection />
+        <PelayanSection />
         <WartaSection />
         <SiaranSection />
         <RenunganSection />
+        <LokasiSection />
       </main>
       <PublicFooter />
       <KeAtas />
-      <LoginPerluModal isOpen={perluLogin} onClose={() => setPerluLogin(false)} />
+      {FITUR.LAYANAN_SURAT && <LoginPerluModal isOpen={perluLogin} onClose={() => setPerluLogin(false)} />}
     </div>
   );
 };

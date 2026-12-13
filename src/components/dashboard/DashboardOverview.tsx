@@ -7,6 +7,7 @@ import { Badge, ButtonLink, Card, Icon, LogoMark, StatCard } from '@/components/
 import { useData, JENIS_SURAT_LABEL, STATUS_SURAT_LABEL, STATUS_SURAT_TONE } from '@/lib/data';
 import { formatHariTanggal, formatJam, formatRp, formatTanggalPendek, hariIniISO, NAMA_BULAN, NAMA_HARI, parseTanggal } from '@/utils/formatters';
 import { ROUTES, routeKegiatanUbah, routeSuratProses } from '@/lib/constants/routes';
+import { FITUR } from '@/lib/constants/fitur';
 
 const byDateTime = (a: { tanggal: string; jam: string }, b: { tanggal: string; jam: string }) => (a.tanggal + a.jam).localeCompare(b.tanggal + b.jam);
 
@@ -45,23 +46,39 @@ export const DashboardOverview: React.FC = () => {
           <LogoMark />
           <div className="eyebrow eb-light">{formatHariTanggal(today)}</div>
           <h1>Selamat datang, {namaDepan}</h1>
-          <p>
-            Ada <b>{menunggu} permohonan surat</b> yang menunggu diperiksa.
-          </p>
+          {FITUR.LAYANAN_SURAT ? (
+            <p>
+              Ada <b>{menunggu} permohonan surat</b> yang menunggu diperiksa.
+            </p>
+          ) : (
+            <p>
+              Ada <b>{kegiatanMingguIni} kegiatan</b> terjadwal minggu ini.
+            </p>
+          )}
         </div>
         <div className="hb-act">
           <ButtonLink href={ROUTES.DASHBOARD.KEUANGAN_TAMBAH} variant="white" icon="plus-lg">
             Catat Transaksi
           </ButtonLink>
-          <ButtonLink href={`${ROUTES.DASHBOARD.SURAT}?status=diajukan`} variant="outline-light">
-            Proses Surat
-          </ButtonLink>
+          {FITUR.LAYANAN_SURAT ? (
+            <ButtonLink href={`${ROUTES.DASHBOARD.SURAT}?status=diajukan`} variant="outline-light">
+              Proses Surat
+            </ButtonLink>
+          ) : (
+            <ButtonLink href={ROUTES.DASHBOARD.KEGIATAN_TAMBAH} variant="outline-light">
+              Tambah Kegiatan
+            </ButtonLink>
+          )}
         </div>
       </section>
 
       <div className="stats">
         <StatCard icon="people" label="Total Jemaat" value={db.jemaat.length} sub="terdata di 3 wilayah" href={ROUTES.DASHBOARD.JEMAAT} />
-        <StatCard icon="file-earmark-text" label="Surat Menunggu" value={menunggu} sub="berstatus Diajukan" href={ROUTES.DASHBOARD.SURAT} />
+        {FITUR.LAYANAN_SURAT ? (
+          <StatCard icon="file-earmark-text" label="Surat Menunggu" value={menunggu} sub="berstatus Diajukan" href={ROUTES.DASHBOARD.SURAT} />
+        ) : (
+          <StatCard icon="newspaper" label="Warta Terbit" value={db.warta.length} sub="arsip warta jemaat" href={ROUTES.DASHBOARD.WARTA} />
+        )}
         <StatCard icon="wallet2" label="Saldo Kas Saat Ini" value={formatRp(saldo)} sub={`per ${formatTanggalPendek(today)}`} href={ROUTES.DASHBOARD.KEUANGAN} />
         <StatCard icon="calendar3" label="Kegiatan Minggu Ini" value={kegiatanMingguIni} sub={`${formatTanggalPendek(weekStart)} – ${formatTanggalPendek(weekEnd)}`} href={ROUTES.DASHBOARD.JADWAL_WARTA} />
       </div>
@@ -85,7 +102,8 @@ export const DashboardOverview: React.FC = () => {
         ))}
       </section>
 
-      <div className="grid-2">
+      <div className="grid-2" style={FITUR.LAYANAN_SURAT ? undefined : { gridTemplateColumns: 'minmax(0, 1fr)' }}>
+        {FITUR.LAYANAN_SURAT && (
         <Card
           title="Permohonan Surat Terbaru"
           aside={
@@ -127,6 +145,7 @@ export const DashboardOverview: React.FC = () => {
             </table>
           </div>
         </Card>
+        )}
         <Card
           title="Kegiatan Mendatang"
           aside={

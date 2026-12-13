@@ -2,7 +2,8 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { Icon, LogoMark } from '@/components/common';
-import { GEREJA, JAM_PELAYANAN } from '../content';
+import { GEREJA, JAM_PELAYANAN, TENTANG } from '../content';
+import { SECTIONS } from './PublicNavbar';
 
 /* ---------------------------------------------------------------- Kembali ke atas */
 
@@ -45,12 +46,23 @@ export const PublicFooter: React.FC = () => (
           <LogoMark tone="light" />
           <b>{GEREJA.nama}</b>
         </div>
+        <p className="lp-foot-tag">&ldquo;{TENTANG.motto}&rdquo;</p>
         <p>{GEREJA.alamat}</p>
         <p>
           <Icon name="telephone" /> {GEREJA.telp}
           <br />
           <Icon name="envelope" /> {GEREJA.email}
         </p>
+      </div>
+      <div>
+        <h4>Navigasi</h4>
+        <nav className="lp-foot-nav" aria-label="Navigasi footer">
+          {SECTIONS.map((s) => (
+            <a key={s.id} href={`#${s.id}`}>
+              {s.label}
+            </a>
+          ))}
+        </nav>
       </div>
       <div>
         <h4>Jam pelayanan sekretariat</h4>

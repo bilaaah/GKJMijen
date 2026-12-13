@@ -58,7 +58,7 @@ function sisaWaktu(target: Date, now: Date): string {
   return `${m} menit lagi`;
 }
 
-export const Hero: React.FC<{ onAjukan: () => void }> = ({ onAjukan }) => {
+export const Hero: React.FC<{ onAjukan?: () => void }> = ({ onAjukan }) => {
   const { db } = useData();
   const now = useNow(30000);
   const berikut = useMemo(() => (now ? cariIbadahBerikut(db.kegiatan, now) : null), [db.kegiatan, now]);
@@ -95,9 +95,15 @@ export const Hero: React.FC<{ onAjukan: () => void }> = ({ onAjukan }) => {
             <a href="#jadwal" className="btn btn-light">
               <Icon name="calendar3" /> Lihat jadwal pekan ini
             </a>
-            <button type="button" className="btn btn-outline-light" onClick={onAjukan}>
-              <Icon name="envelope-paper" /> Ajukan surat gerejawi
-            </button>
+            {onAjukan ? (
+              <button type="button" className="btn btn-outline-light" onClick={onAjukan}>
+                <Icon name="envelope-paper" /> Ajukan surat gerejawi
+              </button>
+            ) : (
+              <a href="#siaran" className="btn btn-outline-light">
+                <Icon name="play-circle" /> Tonton ibadah online
+              </a>
+            )}
           </div>
         </div>
 

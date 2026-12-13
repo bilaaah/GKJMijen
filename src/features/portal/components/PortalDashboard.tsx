@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Icon } from '@/components/common';
 import { Alert } from '@/components/feedback';
 import { ROUTES, routePortalSurat } from '@/lib/constants/routes';
+import { FITUR } from '@/lib/constants/fitur';
 import { NAMA_BULAN, NAMA_HARI, formatTanggalPendek } from '@/utils/formatters';
 import { useNow } from '@/hooks/useInView';
 import { usePortalData } from '../usePortalData';
@@ -32,12 +33,16 @@ export const PortalDashboard: React.FC = () => {
         </div>
       </div>
 
-      {!jemaat && (
+      {!FITUR.LAYANAN_SURAT && <PortalTanpaSurat adaJemaat={!!jemaat} />}
+
+      {FITUR.LAYANAN_SURAT && !jemaat && (
         <Alert tone="warn" style={{ marginBottom: 20 }}>
           Akun Anda belum tertaut ke data jemaat, jadi permohonan surat belum bisa diajukan. Hubungi sekretariat gereja (Senin 09.00–15.00) agar akun ditautkan.
         </Alert>
       )}
 
+      {FITUR.LAYANAN_SURAT && (
+      <>
       <div className="pt-stats">
         <Link href={`${ROUTES.PORTAL.STATUS}?filter=proses`} className="pt-stat">
           <b>{sedang}</b>
@@ -109,26 +114,7 @@ export const PortalDashboard: React.FC = () => {
             </div>
           )}
 
-          {jemaat && (
-            <div className="pt-me">
-              <h2 className="pt-h2">Data jemaat saya</h2>
-              <dl>
-                <div>
-                  <dt>Wilayah</dt>
-                  <dd>{jemaat.wilayah}</dd>
-                </div>
-                <div>
-                  <dt>Baptis</dt>
-                  <dd>{jemaat.status_baptis ? 'Sudah' : 'Belum'}</dd>
-                </div>
-                <div>
-                  <dt>Sidi</dt>
-                  <dd>{jemaat.status_sidi ? 'Sudah' : 'Belum'}</dd>
-                </div>
-              </dl>
-              <p className="hint">Ada data yang tidak sesuai? Sampaikan ke sekretariat agar diperbarui.</p>
-            </div>
-          )}
+          {jemaat && <DataJemaatSaya jemaat={jemaat} />}
         </section>
 
         <section>
@@ -161,6 +147,66 @@ export const PortalDashboard: React.FC = () => {
           )}
         </section>
       </div>
+      </>
+      )}
+
+      {!FITUR.LAYANAN_SURAT && jemaat && (
+        <div className="pt-grid-2">
+          <section>
+            <DataJemaatSaya jemaat={jemaat} />
+          </section>
+        </div>
+      )}
     </div>
   );
 };
+
+type JemaatRingkas = { wilayah: string; status_baptis: boolean; status_sidi: boolean };
+
+/** Ringkasan data jemaat milik warga yang sedang login. */
+const DataJemaatSaya: React.FC<{ jemaat: JemaatRingkas }> = ({ jemaat }) => (
+            <div className="pt-me">
+              <h2 className="pt-h2">Data jemaat saya</h2>
+              <dl>
+                <div>
+                  <dt>Wilayah</dt>
+                  <dd>{jemaat.wilayah}</dd>
+                </div>
+                <div>
+                  <dt>Baptis</dt>
+                  <dd>{jemaat.status_baptis ? 'Sudah' : 'Belum'}</dd>
+                </div>
+                <div>
+                  <dt>Sidi</dt>
+                  <dd>{jemaat.status_sidi ? 'Sudah' : 'Belum'}</dd>
+                </div>
+              </dl>
+              <p className="hint">Ada data yang tidak sesuai? Sampaikan ke sekretariat agar diperbarui.</p>
+            </div>
+);
+
+/** Pengganti kartu surat selama layanan surat dinonaktifkan. */
+const PortalTanpaSurat: React.FC<{ adaJemaat: boolean }> = ({ adaJemaat }) => (
+  <div className="pt-actions">
+    <Link href={ROUTES.PORTAL.PROFIL} className="pt-act">
+      <span className="pt-act-ic">
+        <Icon name="person-vcard" />
+      </span>
+      <span>
+        <b>Profil Saya</b>
+        <small>{adaJemaat ? 'Lihat data keanggotaan Anda' : 'Akun belum tertaut ke data jemaat'}</small>
+      </span>
+      <Icon name="arrow-right" className="pt-act-go" />
+    </Link>
+    <Link href={ROUTES.HOME + '#jadwal'} className="pt-act">
+      <span className="pt-act-ic">
+        <Icon name="calendar3" />
+      </span>
+      <span>
+        <b>Jadwal &amp; Warta</b>
+        <small>Ibadah dan kegiatan gereja pekan ini</small>
+      </span>
+      <Icon name="arrow-right" className="pt-act-go" />
+    </Link>
+  </div>
+);

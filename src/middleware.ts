@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { updateSession } from '@/lib/supabase/middleware';
 import { isSupabaseConfigured } from '@/lib/supabase/config';
+import { FITUR, RUTE_SURAT_NONAKTIF } from '@/lib/constants/fitur';
 
 /**
  * Mode demo: selama kunci Supabase di .env.local masih kosong atau masih
@@ -8,6 +9,13 @@ import { isSupabaseConfigured } from '@/lib/supabase/config';
  * dibuka dengan data contoh. Begitu kunci asli diisi, proteksi Supabase aktif.
  */
 export async function middleware(request: NextRequest) {
+  // Layanan surat sedang dinonaktifkan: alihkan halamannya (lihat lib/constants/fitur.ts)
+  if (!FITUR.LAYANAN_SURAT) {
+    const path = request.nextUrl.pathname;
+    const tutup = RUTE_SURAT_NONAKTIF.find((r) => path === r.awalan || path.startsWith(`${r.awalan}/`));
+    if (tutup) return NextResponse.redirect(new URL(tutup.ke, request.url));
+  }
+
   if (!isSupabaseConfigured()) return NextResponse.next();
   return await updateSession(request);
 }
