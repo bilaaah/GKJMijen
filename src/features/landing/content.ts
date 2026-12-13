@@ -24,7 +24,7 @@ export const GEREJA = {
  */
 export const TENTANG = {
   foto: '/images/gkjmijen.png',
-  fotoCadangan: '/images/foto-gkj-mijen.jpeg',
+  fotoCadangan: '/images/gedung-gkj-mijen.jpg',
   tahun: '1997',
   induk: 'GKJ Karangayu',
   motto: 'Menjadi Gereja yang Berakar',

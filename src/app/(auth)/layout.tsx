@@ -9,7 +9,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         <div className="auth-stage">
           <div className="arch-wrap">
             <div className="arch">
-              <Image src="/images/foto-gkj-mijen.jpeg" alt="Gedung GKJ Mijen Semarang dengan salib merah di fasad" fill sizes="270px" priority />
+              <Image src="/images/gedung-gkj-mijen.jpg" alt="Gedung GKJ Mijen Semarang dengan salib merah di fasad" fill sizes="270px" priority />
             </div>
           </div>
           <div className="auth-copy">

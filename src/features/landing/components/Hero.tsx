@@ -66,7 +66,7 @@ export const Hero: React.FC<{ onAjukan?: () => void }> = ({ onAjukan }) => {
   return (
     <section id="beranda" className="lp-hero">
       <div className="lp-hero-bg" aria-hidden="true">
-        <Image src="/images/foto-gkj-mijen.jpeg" alt="" fill sizes="100vw" priority />
+        <Image src="/images/gedung-gkj-mijen.jpg" alt="" fill sizes="100vw" priority />
       </div>
       <div className="lp-hero-aurora" aria-hidden="true">
         <i />
@@ -112,7 +112,7 @@ export const Hero: React.FC<{ onAjukan?: () => void }> = ({ onAjukan }) => {
             <path d="M6 384 V150 A144 144 0 0 1 294 150 V384 Z" pathLength={100} />
           </svg>
           <div className="lp-arch">
-            <Image src="/images/foto-gkj-mijen.jpeg" alt="Gedung GKJ Mijen Semarang dengan salib merah di fasad" fill sizes="(max-width: 900px) 70vw, 360px" priority />
+            <Image src="/images/gedung-gkj-mijen.jpg" alt="Gedung GKJ Mijen Semarang dengan salib merah di fasad" fill sizes="(max-width: 900px) 70vw, 360px" priority />
           </div>
 
           <div className="lp-next" aria-live="polite">
