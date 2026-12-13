@@ -112,7 +112,7 @@ export const ProfilWarga: React.FC = () => {
           <div className="gk-card">
             <h3>Data Jemaat</h3>
             <Alert tone="warn" style={{ marginTop: 12 }}>
-              Akun Anda belum tertaut ke data jemaat. Hubungi sekretariat gereja (Senin 09.00–15.00) agar akun ditautkan.
+              Akun Anda belum tertaut ke data jemaat. Hubungi sekretariat gereja (Senin–Jumat 08.00–15.00) agar akun ditautkan.
             </Alert>
           </div>
         )}

@@ -91,11 +91,13 @@ export const IBADAH_RUTIN = [
   { hari: 0, label: 'Minggu', items: [
     { mulai: '07:00', selesai: '08:30', nama: 'Ibadah Minggu' },
     { mulai: '07:00', selesai: '08:30', nama: 'Ibadah Sekolah Minggu' },
+    { mulai: '07:00', selesai: '08:30', nama: 'Ibadah Pepanthan Ngesrep', lokasi: 'Gereja GKJ Mijen Pepanthan Ngesrep' },
+    { mulai: '06:30', selesai: '07:30', nama: 'Ibadah Pepanthan Gempol', lokasi: 'Gereja GKJ Mijen Pepanthan Gempol' },
   ] },
-  { hari: 1, label: 'Senin', items: [{ mulai: '09:00', selesai: '15:00', nama: 'Pelayanan Sekretariat' }] },
-];
+  { hari: 1, label: 'Senin – Jumat', items: [{ mulai: '08:00', selesai: '15:00', nama: 'Pelayanan Sekretariat' }] },
+] as { hari: number; label: string; items: { mulai: string; selesai: string; nama: string; lokasi?: string }[] }[];
 
-export const JAM_PELAYANAN = ['Minggu 07.00–12.00', 'Senin 09.00–15.00'];
+export const JAM_PELAYANAN = ['Senin–Jumat 08.00–15.00', 'Minggu 07.00–12.00'];
 
 /**
  * Arsip CADANGAN: hanya tampil jika siaran terbaru dari YouTube gagal dimuat (lihat /api/siaran).

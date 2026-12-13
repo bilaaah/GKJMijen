@@ -126,7 +126,7 @@ html:has(.lp) { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
 .lp-rutin-tbl { border: 1px solid var(--beige); border-radius: 18px; overflow: hidden; background: var(--white); box-shadow: var(--shadow); }
 .lp-rutin-row { display: grid; grid-template-columns: 120px minmax(0, 1fr); }
 .lp-rutin-row + .lp-rutin-row { border-top: 1px solid var(--beige); }
-.lp-rutin-day { background: var(--maroon); color: #fff; display: grid; place-items: center; font-family: var(--serif); font-size: 24px; padding: 16px 8px; }
+.lp-rutin-day { background: var(--maroon); color: #fff; display: grid; place-items: center; text-align: center; line-height: 1.1; font-family: var(--serif); font-size: 24px; padding: 16px 8px; }
 .lp-rutin-row + .lp-rutin-row .lp-rutin-day { border-top: 1px solid rgba(255, 255, 255, 0.18); margin-top: -1px; }
 .lp-rutin-row ul { list-style: none; margin: 0; padding: 6px 20px; }
 .lp-rutin-row li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 12px 0; font-size: 15px; }

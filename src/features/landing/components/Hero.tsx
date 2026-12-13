@@ -41,7 +41,7 @@ function cariIbadahBerikut(kegiatan: { nama_kegiatan: string; tanggal: string; j
     if (d.getDay() !== 0) continue;
     for (const it of minggu.items) {
       const w = keWaktu(iso(d), it.mulai);
-      if (w >= now) return { nama: it.nama, tanggal: iso(d), jam: it.mulai, lokasi: 'Gedung Gereja GKJ Mijen', waktu: w };
+      if (w >= now) return { nama: it.nama, tanggal: iso(d), jam: it.mulai, lokasi: it.lokasi ?? 'Gedung Gereja GKJ Mijen', waktu: w };
     }
   }
   return null;

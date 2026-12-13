@@ -37,7 +37,7 @@ export const PortalDashboard: React.FC = () => {
 
       {FITUR.LAYANAN_SURAT && !jemaat && (
         <Alert tone="warn" style={{ marginBottom: 20 }}>
-          Akun Anda belum tertaut ke data jemaat, jadi permohonan surat belum bisa diajukan. Hubungi sekretariat gereja (Senin 09.00–15.00) agar akun ditautkan.
+          Akun Anda belum tertaut ke data jemaat, jadi permohonan surat belum bisa diajukan. Hubungi sekretariat gereja (Senin–Jumat 08.00–15.00) agar akun ditautkan.
         </Alert>
       )}
 
