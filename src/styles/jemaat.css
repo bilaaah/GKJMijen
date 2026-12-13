@@ -546,6 +546,7 @@ html:has(.lp) { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
 
 .lp-pdt { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; max-width: 920px; margin: 0 auto; }
 .lp-pdt .lp-pel-foto { width: 100%; }
+.lp-pdt .lp-pel-foto img { object-position: 50% 20%; }
 .lp-pdt-tx .lp-h2 { margin-bottom: 10px; }
 .lp-pdt-role { display: inline-block; font-size: 13.5px; font-weight: 500; color: var(--maroon); background: var(--rose); padding: 4px 14px; border-radius: 999px; }
 .lp-pdt-tx p:not(.lp-eyebrow) { margin: 18px 0 22px; font-size: 16.5px; line-height: 1.75; color: var(--ink); max-width: 46ch; }

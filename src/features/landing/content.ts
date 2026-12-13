@@ -23,7 +23,7 @@ export const GEREJA = {
  * Foto: simpan berkas di public/images/gkjmijen.png. Selama belum ada, foto gedung dipakai sebagai cadangan.
  */
 export const TENTANG = {
-  foto: '/images/gedung-gkj-mijen.jpg',
+  foto: '/images/altar-gkj-mijen.jpg',
   fotoCadangan: '/images/gedung-gkj-mijen.jpg',
   tahun: '1997',
   induk: 'GKJ Karangayu',
@@ -69,9 +69,9 @@ export const MISI = {
  * atau biarkan null untuk menampilkan foto kosong (siluet).
  */
 export const PENDETA = {
-  nama: 'Pdt. Denny I.',
+  nama: 'Pdt. Denny Irawan',
   peran: 'Pendeta Jemaat GKJ Mijen',
-  foto: null as string | null,
+  foto: '/images/pdt-denny-irawan.jpg' as string | null,
   keterangan: 'Melayani pemberitaan Firman, penggembalaan, dan pendampingan jemaat GKJ Mijen Semarang.',
 };
 
@@ -151,10 +151,10 @@ export const JAM_PELAYANAN = ['Senin–Jumat 08.00–15.00', 'Minggu 07.00–12.
  */
 const KANAL = 'https://www.youtube.com/@gkjmijensemarang7380/streams';
 export const SIARAN = [
-  { tanggal: '2026-11-15', tema: 'Setia dalam Terang Keadilan Allah', bacaan: 'Matius 25:14–30', pengkhotbah: 'Pdt. Denny I.', durasi: '1.05.15', href: KANAL, warna: 'malam' },
+  { tanggal: '2026-11-15', tema: 'Setia dalam Terang Keadilan Allah', bacaan: 'Matius 25:14–30', pengkhotbah: 'Pdt. Denny Irawan', durasi: '1.05.15', href: KANAL, warna: 'malam' },
   { tanggal: '2026-11-08', tema: 'Tansah Siyaga', bacaan: 'Matius 25:1–13', pengkhotbah: 'Pdt. Em. Imanuel Agus Purwadi', durasi: '1.48.10', href: KANAL, warna: 'kayu' },
-  { tanggal: '2026-11-01', tema: 'Menguasai Diri dalam Kerendahan Hati dan Melayani', bacaan: 'Matius 23:1–12', pengkhotbah: 'Pdt. Denny I.', durasi: '1.41.25', href: KANAL, warna: 'fajar' },
-  { tanggal: '2026-10-25', tema: 'Meneladankan Kasih, Mewariskan Iman', bacaan: 'Matius 22:34–46', pengkhotbah: 'Pdt. Denny I.', durasi: '1.46.42', href: KANAL, warna: 'batu' },
+  { tanggal: '2026-11-01', tema: 'Menguasai Diri dalam Kerendahan Hati dan Melayani', bacaan: 'Matius 23:1–12', pengkhotbah: 'Pdt. Denny Irawan', durasi: '1.41.25', href: KANAL, warna: 'fajar' },
+  { tanggal: '2026-10-25', tema: 'Meneladankan Kasih, Mewariskan Iman', bacaan: 'Matius 22:34–46', pengkhotbah: 'Pdt. Denny Irawan', durasi: '1.46.42', href: KANAL, warna: 'batu' },
   { tanggal: '2026-10-18', tema: 'Menghadap Tuhan, Menegakkan Altar Keluarga', bacaan: 'Matius 22:15–22', pengkhotbah: 'Pdt. Em. Wiworo Adi K.S.', durasi: '1.52.01', href: KANAL, warna: 'daun' },
   { tanggal: '2026-10-11', tema: 'Nampik Brahala, Milih Setya', bacaan: 'Matius 22:1–14', pengkhotbah: 'Pdt. Timotius Purwanto', durasi: '1.41.34', href: KANAL, warna: 'pasir' },
 ] as const;
