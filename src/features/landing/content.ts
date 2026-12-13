@@ -46,25 +46,34 @@ export const STATISTIK_JEMAAT = {
   ],
 };
 
-/** Tiga pilar kehidupan bergereja (bagian "Pelayanan"). */
-export const PILAR = [
-  { judul: 'Ibadah & Firman', ikon: 'book', teks: 'Ibadah Minggu dalam bahasa Jawa dan Indonesia yang berpusat pada Firman Tuhan, terbuka bagi siapa saja.' },
-  { judul: 'Persekutuan', ikon: 'people', teks: 'Persekutuan Blok, pepanthan, dan kelompok usia dari anak, Korempa, dewasa, hingga adiyuswo.' },
-  { judul: 'Diakonia & Kepedulian', ikon: 'heart', teks: 'Pelayanan kasih, aksi sosial, dan kepedulian pada keutuhan ciptaan bagi jemaat dan masyarakat sekitar.' },
-];
+/** Visi & Misi (ditampilkan di bagian "Tentang kami"). */
+export const VISI = 'Menjadi gereja yang mandiri, terbuka, dan berpusat pada Kristus.';
+
+export const MISI = {
+  judul: 'Menjadi Gereja yang BerAKAR',
+  periode: '2027–2031',
+  dasar: 'Kolose 2:6–7',
+  pengantar: 'Hidup tertanam kuat di dalam Kristus, sehingga setiap ibadah, pelayanan, dan kesaksian menolong jemaat bertumbuh sehat, bersatu dalam kasih, dan memuliakan Tuhan di tengah masyarakat.',
+  butir: [
+    { huruf: 'Ber', judul: 'Bertumbuh', ikon: 'flower1', teks: 'Dewasa dalam iman, pelayanan, dan kesaksian hidup sehari-hari.' },
+    { huruf: 'A', judul: 'Adaptif', ikon: 'phone', teks: 'Hadir dengan cara yang sesuai zaman, onsite maupun online, tetap setia pada Injil.' },
+    { huruf: 'K', judul: 'Kolaboratif', ikon: 'puzzle', teks: 'Melayani bersama sebagai satu tubuh Kristus, saling menopang antarkomisi.' },
+    { huruf: 'A', judul: 'Antar Generasi', ikon: 'people', teks: 'Anak, remaja, pemuda, dewasa, hingga adiyuswa bersatu dan saling membangun.' },
+    { huruf: 'R', judul: 'Relevan', ikon: 'heart', teks: 'Menjadi rumah kehidupan yang berdampak nyata bagi jemaat dan masyarakat.' },
+  ],
+};
 
 /**
- * Pendeta & Majelis. DATA CONTOH: ganti nama dan peran sesuai yang sebenarnya.
- * foto: isi dengan path di public/images (mis. '/images/pelayan/pdt-nama.jpg'),
+ * Pendeta jemaat.
+ * foto: isi dengan path di public/images (mis. '/images/pdt-denny.jpg'),
  * atau biarkan null untuk menampilkan foto kosong (siluet).
  */
-export const PELAYAN: { nama: string; peran: string; foto: string | null }[] = [
-  { nama: 'Nama Pendeta', peran: 'Pendeta Jemaat', foto: null },
-  { nama: 'Nama Ketua Majelis', peran: 'Ketua Majelis', foto: null },
-  { nama: 'Nama Wakil Ketua', peran: 'Wakil Ketua Majelis', foto: null },
-  { nama: 'Nama Sekretaris', peran: 'Sekretaris Majelis', foto: null },
-  { nama: 'Nama Bendahara', peran: 'Bendahara Majelis', foto: null },
-];
+export const PENDETA = {
+  nama: 'Pdt. Denny I.',
+  peran: 'Pendeta Jemaat GKJ Mijen',
+  foto: null as string | null,
+  keterangan: 'Melayani pemberitaan Firman, penggembalaan, dan pendampingan jemaat GKJ Mijen Semarang.',
+};
 
 /** Lokasi gereja untuk peta (tanpa API key). */
 export const LOKASI = {
@@ -80,9 +89,8 @@ export const LOKASI = {
 /** Jadwal ibadah rutin mingguan. hari: 0 = Minggu, 1 = Senin, dst. */
 export const IBADAH_RUTIN = [
   { hari: 0, label: 'Minggu', items: [
-    { mulai: '06:30', selesai: '08:00', nama: 'Ibadah Minggu Pagi (Bahasa Jawa)' },
-    { mulai: '08:30', selesai: '10:00', nama: 'Ibadah Minggu Umum' },
-    { mulai: '17:00', selesai: '18:30', nama: 'Ibadah Minggu Sore' },
+    { mulai: '07:00', selesai: '08:30', nama: 'Ibadah Minggu' },
+    { mulai: '07:00', selesai: '08:30', nama: 'Ibadah Sekolah Minggu' },
   ] },
   { hari: 1, label: 'Senin', items: [{ mulai: '09:00', selesai: '15:00', nama: 'Pelayanan Sekretariat' }] },
 ];

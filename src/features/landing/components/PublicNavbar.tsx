@@ -13,7 +13,7 @@ export const SECTIONS = [
   { id: 'beranda', label: 'Beranda' },
   { id: 'tentang', label: 'Tentang' },
   { id: 'jadwal', label: 'Jadwal' },
-  { id: 'pelayan', label: 'Pelayan' },
+  { id: 'pendeta', label: 'Pendeta' },
   { id: 'warta', label: 'Warta' },
   { id: 'siaran', label: 'Siaran' },
   { id: 'lokasi', label: 'Lokasi' },

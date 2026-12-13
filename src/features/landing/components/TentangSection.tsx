@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/common';
 import { prefersReducedMotion } from '@/hooks/useInView';
-import { PILAR, TENTANG } from '../content';
+import { MISI, TENTANG, VISI } from '../content';
 
 /** Foto yang miring 3D mengikuti kursor. Jika gkjmijen.png belum ada, pakai foto gedung. */
 function FotoTilt() {
@@ -66,19 +66,41 @@ export const TentangSection: React.FC = () => (
         <FotoTilt />
       </div>
 
-      <div className="lp-pilar" aria-label="Pilar pelayanan">
-        {PILAR.map((p, k) => (
-          <article key={p.judul} className="lp-pilar-card">
-            <span className="lp-pilar-no" aria-hidden="true">
-              {String(k + 1).padStart(2, '0')}
-            </span>
-            <span className="lp-pilar-ic" aria-hidden="true">
-              <Icon name={p.ikon} />
-            </span>
-            <h3>{p.judul}</h3>
-            <p>{p.teks}</p>
-          </article>
-        ))}
+      <div className="lp-vm">
+        <div className="lp-visi">
+          <p className="lp-eyebrow">Visi</p>
+          <blockquote>{VISI}</blockquote>
+        </div>
+
+        <div className="lp-misi">
+          <div className="lp-misi-head">
+            <div>
+              <p className="lp-eyebrow">
+                Misi {MISI.periode}
+              </p>
+              <h3>
+                Menjadi Gereja yang Ber<span>AKAR</span>
+              </h3>
+            </div>
+            <p>
+              {MISI.pengantar} <span className="lp-misi-ref">Bdk. {MISI.dasar}</span>
+            </p>
+          </div>
+          <ol className="lp-misi-list">
+            {MISI.butir.map((m) => (
+              <li key={m.judul}>
+                <span className="lp-misi-huruf" aria-hidden="true">
+                  {m.huruf}
+                </span>
+                <span className="lp-misi-ic" aria-hidden="true">
+                  <Icon name={m.ikon} />
+                </span>
+                <b>{m.judul}</b>
+                <p>{m.teks}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </div>
   </section>

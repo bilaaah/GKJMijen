@@ -2,10 +2,10 @@
 
 import React, { useState } from 'react';
 import { Icon } from '@/components/common';
-import { PELAYAN } from '../content';
+import { PENDETA } from '../content';
 
-/** Foto pelayan; jika kosong atau gagal dimuat, tampilkan siluet. */
-function FotoPelayan({ src, nama }: { src: string | null; nama: string }) {
+/** Foto pendeta; jika kosong atau gagal dimuat, tampilkan siluet. */
+function FotoPendeta({ src, nama }: { src: string | null; nama: string }) {
   const [gagal, setGagal] = useState(false);
   if (!src || gagal) {
     return (
@@ -23,25 +23,21 @@ function FotoPelayan({ src, nama }: { src: string | null; nama: string }) {
   );
 }
 
-/** Pendeta & Majelis. Isi datanya di PELAYAN (content.ts). */
+/** Pendeta jemaat. Isi datanya di PENDETA (content.ts). */
 export const PelayanSection: React.FC = () => (
-  <section id="pelayan" className="lp-sec lp-pel">
+  <section id="pendeta" className="lp-sec lp-pel">
     <div className="lp-wrap">
-      <div className="lp-sec-head lp-center">
-        <p className="lp-eyebrow">Pelayan jemaat</p>
-        <h2 className="lp-h2">Pendeta &amp; Majelis</h2>
-        <p>Para pelayan yang dipanggil untuk menggembalakan dan melayani jemaat GKJ Mijen.</p>
-      </div>
-      <div className="lp-pel-grid">
-        {PELAYAN.map((p, k) => (
-          <article key={`${p.peran}-${k}`} className={`lp-pel-card ${k === 0 ? 'utama' : ''}`}>
-            <FotoPelayan src={p.foto} nama={p.nama} />
-            <div className="lp-pel-tx">
-              <b>{p.nama}</b>
-              <small>{p.peran}</small>
-            </div>
-          </article>
-        ))}
+      <div className="lp-pdt">
+        <FotoPendeta src={PENDETA.foto} nama={PENDETA.nama} />
+        <div className="lp-pdt-tx">
+          <p className="lp-eyebrow">Gembala jemaat</p>
+          <h2 className="lp-h2">{PENDETA.nama}</h2>
+          <span className="lp-pdt-role">{PENDETA.peran}</span>
+          <p>{PENDETA.keterangan}</p>
+          <a href="#siaran" className="btn btn-outline-primary">
+            <Icon name="play-circle" /> Simak khotbah terbaru
+          </a>
+        </div>
       </div>
     </div>
   </section>

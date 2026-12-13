@@ -47,11 +47,11 @@ export const LokasiSection: React.FC = () => {
 
             {minggu && (
               <div className="lp-lok-jadwal">
-                <small>Ibadah Minggu</small>
+                <small>Setiap hari Minggu</small>
                 {minggu.items.map((it) => (
-                  <div key={it.mulai}>
+                  <div key={it.nama}>
                     <b>{it.mulai.replace(':', '.')}</b>
-                    <span>{it.nama.replace('Ibadah Minggu ', '').replace(/^\((.*)\)$/, '$1')}</span>
+                    <span>{it.nama}</span>
                   </div>
                 ))}
               </div>
