@@ -79,23 +79,70 @@ export const PENDETA = {
 export const LOKASI = {
   kueriPeta: 'GKJ Mijen Semarang',
   get embed() {
-    return `https://www.google.com/maps?q=${encodeURIComponent(this.kueriPeta)}&output=embed`;
+    return petaEmbed(this.kueriPeta);
   },
   get tautan() {
-    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(this.kueriPeta)}`;
+    return petaTautan(this.kueriPeta);
   },
 };
+
+export const petaEmbed = (kueri: string) => `https://www.google.com/maps?q=${encodeURIComponent(kueri)}&output=embed`;
+export const petaTautan = (kueri: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(kueri)}`;
+
+/**
+ * Tempat ibadah: gereja induk + pepanthan (bagian "Lokasi Ibadah").
+ * Jadwal tiap tempat diambil otomatis dari IBADAH_RUTIN (lihat kolom `tempat`).
+ * kueriPeta: teks yang dicari di Google Maps untuk peta (Plus Code paling akurat).
+ * tautan: link "Petunjuk arah" (boleh link bagikan dari Google Maps).
+ */
+export const TEMPAT_IBADAH: {
+  id: string;
+  label: string;
+  nama: string;
+  alamat: string;
+  foto: string | null;
+  kueriPeta: string;
+  tautan?: string;
+  keterangan?: string;
+}[] = [
+  {
+    id: 'induk',
+    label: 'Gereja Induk',
+    nama: 'GKJ Mijen Semarang',
+    alamat: 'Jl. Raya Semarang-Boja, Mijen, Kec. Mijen, Kota Semarang, Jawa Tengah 50215',
+    foto: '/images/gedung-gkj-mijen.jpg',
+    kueriPeta: 'GKJ Mijen Semarang',
+  },
+  {
+    id: 'ngesrep',
+    label: 'Pepanthan Ngesrep',
+    nama: 'GKJ Mijen Pepanthan Ngesrep',
+    alamat: 'Jl. Kyai Ragil, Ngesrep, Ngesrepbalong, Kec. Limbangan, Kabupaten Kendal, Jawa Tengah 51383',
+    foto: '/images/pepanthan-ngesrep.jpg',
+    kueriPeta: 'V834+9F6 Ngesrepbalong, Limbangan, Kendal',
+    tautan: 'https://share.google/b38UDcQbKQkgF7wEe',
+  },
+  {
+    id: 'gempol',
+    label: 'Pepanthan Gempol',
+    nama: 'GKJ Mijen Pepanthan Gempol',
+    alamat: 'Gunungsari, Ngesrepbalong, Kec. Limbangan, Kabupaten Kendal, Jawa Tengah 51383',
+    foto: '/images/pepanthan-gempol.jpg',
+    kueriPeta: 'V829+9C3 Ngesrepbalong, Limbangan, Kendal',
+    tautan: 'https://share.google/03ooDwVkET9ZdMDhq',
+  },
+];
 
 /** Jadwal ibadah rutin mingguan. hari: 0 = Minggu, 1 = Senin, dst. */
 export const IBADAH_RUTIN = [
   { hari: 0, label: 'Minggu', items: [
-    { mulai: '07:00', selesai: '08:30', nama: 'Ibadah Minggu' },
-    { mulai: '07:00', selesai: '08:30', nama: 'Ibadah Sekolah Minggu' },
-    { mulai: '07:00', selesai: '08:30', nama: 'Ibadah Pepanthan Ngesrep', lokasi: 'Gereja GKJ Mijen Pepanthan Ngesrep' },
-    { mulai: '06:30', selesai: '07:30', nama: 'Ibadah Pepanthan Gempol', lokasi: 'Gereja GKJ Mijen Pepanthan Gempol' },
+    { mulai: '07:00', selesai: '08:30', nama: 'Ibadah Minggu', tempat: 'induk' },
+    { mulai: '07:00', selesai: '08:30', nama: 'Ibadah Sekolah Minggu', tempat: 'induk' },
+    { mulai: '07:00', selesai: '08:30', nama: 'Ibadah Pepanthan Ngesrep', lokasi: 'Gereja GKJ Mijen Pepanthan Ngesrep', tempat: 'ngesrep' },
+    { mulai: '06:30', selesai: '07:30', nama: 'Ibadah Pepanthan Gempol', lokasi: 'Gereja GKJ Mijen Pepanthan Gempol', tempat: 'gempol' },
   ] },
   { hari: 1, label: 'Senin – Jumat', items: [{ mulai: '08:00', selesai: '15:00', nama: 'Pelayanan Sekretariat' }] },
-] as { hari: number; label: string; items: { mulai: string; selesai: string; nama: string; lokasi?: string }[] }[];
+] as { hari: number; label: string; items: { mulai: string; selesai: string; nama: string; lokasi?: string; tempat?: string }[] }[];
 
 export const JAM_PELAYANAN = ['Senin–Jumat 08.00–15.00', 'Minggu 07.00–12.00'];
 
