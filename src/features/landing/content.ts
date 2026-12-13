@@ -23,7 +23,7 @@ export const GEREJA = {
  * Foto: simpan berkas di public/images/gkjmijen.png. Selama belum ada, foto gedung dipakai sebagai cadangan.
  */
 export const TENTANG = {
-  foto: '/images/gkjmijen.png',
+  foto: '/images/gedung-gkj-mijen.jpg',
   fotoCadangan: '/images/gedung-gkj-mijen.jpg',
   tahun: '1997',
   induk: 'GKJ Karangayu',
