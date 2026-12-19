@@ -243,6 +243,7 @@ html:has(.lp) { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
 
 /* ---------------------------------------------------------------- landing responsif */
 @media (max-width: 1000px) {
+  .lp-nav-right { margin-left: auto; }
   .lp-burger { display: inline-grid; }
   .lp-login, .lp-user-nm { display: none !important; }
   .lp-links { position: fixed; inset: var(--nav-h) 0 auto; flex-direction: column; align-items: stretch; gap: 0; background: var(--white); color: var(--espresso); padding: 10px 20px 24px; box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.4); transform: translateY(-12px); opacity: 0; visibility: hidden; transition: opacity 0.2s, transform 0.2s, visibility 0.2s; }
