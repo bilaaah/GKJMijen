@@ -134,8 +134,13 @@ html:has(.lp) { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
 .lp-rutin-time { color: var(--maroon); font-weight: 600; font-variant-numeric: tabular-nums; }
 
 .lp-agenda { background: var(--white); border: 1px solid var(--beige); border-radius: 22px; padding: 22px; box-shadow: var(--shadow); min-width: 0; }
-.lp-agenda-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.lp-agenda-head h3 { margin: 0 0 14px; }
+.lp-agenda-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.lp-agenda-head h3 { margin: 0 0 2px; }
+.lp-agenda-nav { display: flex; align-items: center; gap: 6px; }
+.lp-nav-btn { width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--beige); background: var(--cream); color: var(--espresso); display: grid; place-items: center; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.lp-nav-btn:hover { border-color: var(--terra); background: var(--white); }
+.lp-nav-today { height: 32px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--beige); background: var(--cream); color: var(--maroon); font-size: 12.5px; font-weight: 500; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.lp-nav-today:hover { border-color: var(--maroon); background: var(--white); }
 .lp-days { display: grid; grid-template-columns: repeat(7, minmax(52px, 1fr)); gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
 .lp-days::-webkit-scrollbar { display: none; }
 .lp-day { display: grid; justify-items: center; gap: 2px; padding: 10px 4px 8px; border-radius: 14px; border: 1px solid var(--beige); background: var(--cream); color: var(--muted); cursor: pointer; transition: background 0.15s, border-color 0.15s, transform 0.15s; }

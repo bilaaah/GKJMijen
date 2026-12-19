@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Icon, Modal } from '@/components/common';
 import { useData, type Kegiatan } from '@/lib/data';
 import { useNow } from '@/hooks/useInView';
-import { NAMA_HARI, formatHariTanggal, formatJam, parseTanggal } from '@/utils/formatters';
+import { NAMA_HARI, formatHariTanggal, formatJam } from '@/utils/formatters';
 import { IBADAH_RUTIN } from '../content';
 
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -20,33 +20,18 @@ const bacaPetugas = (s: string) =>
 export const JadwalSection: React.FC = () => {
   const { db } = useData();
   const now = useNow(60000);
+  const [offsetPekan, setOffsetPekan] = useState(0);
   const [pilih, setPilih] = useState<string | null>(null);
   const [buka, setBuka] = useState<string | null>(null);
   const [poster, setPoster] = useState<Kegiatan | null>(null);
 
-  // 7 hari mulai hari ini (atau ditambatkan ke jadwal terdekat jika data di luar 7 hari saat ini)
+  const tglSekarang = useMemo(() => (now ? iso(now) : ''), [now]);
+
+  // 7 hari dimulai dari hari ini (+ geser pekan bila pengguna menekan tombol navigasi)
   const hari = useMemo(() => {
     if (!now) return [];
-    const tglSekarang = iso(now);
-    const adaDalam7Hari = db.kegiatan.some((k) => {
-      const diffHari = (parseTanggal(k.tanggal).getTime() - parseTanggal(tglSekarang).getTime()) / (1000 * 3600 * 24);
-      return diffHari >= 0 && diffHari < 7;
-    });
-
-    let tanggalMulai = new Date(now);
-    if (!adaDalam7Hari && db.kegiatan.length > 0) {
-      const mendatang = db.kegiatan
-        .filter((k) => k.tanggal >= tglSekarang)
-        .sort((a, b) => a.tanggal.localeCompare(b.tanggal))[0];
-      if (mendatang) {
-        tanggalMulai = parseTanggal(mendatang.tanggal);
-      } else {
-        const terbaru = [...db.kegiatan].sort((a, b) => b.tanggal.localeCompare(a.tanggal))[0];
-        if (terbaru) {
-          tanggalMulai = parseTanggal(terbaru.tanggal);
-        }
-      }
-    }
+    const tanggalMulai = new Date(now);
+    tanggalMulai.setDate(tanggalMulai.getDate() + offsetPekan * 7);
 
     return Array.from({ length: 7 }, (_, i) => {
       const d = new Date(tanggalMulai);
@@ -54,16 +39,24 @@ export const JadwalSection: React.FC = () => {
       const tgl = iso(d);
       return { tgl, d, isi: db.kegiatan.filter((k) => k.tanggal === tgl).sort((a, b) => a.jam.localeCompare(b.jam)) };
     });
-  }, [db.kegiatan, now]);
+  }, [db.kegiatan, now, offsetPekan]);
 
-  // Pilih otomatis hari pertama yang ada kegiatannya
+  // Pilih otomatis hari pertama yang ada kegiatannya tiap kali rentang hari berubah
   useEffect(() => {
-    if (pilih || !hari.length) return;
+    if (!hari.length) return;
+    if (pilih && hari.some((h) => h.tgl === pilih)) return;
     setPilih((hari.find((h) => h.isi.length) ?? hari[0]).tgl);
+    setBuka(null);
   }, [hari, pilih]);
 
   const aktif = hari.find((h) => h.tgl === pilih);
   const total = hari.reduce((n, h) => n + h.isi.length, 0);
+  const judulRentang =
+    offsetPekan === 0
+      ? 'Agenda 7 hari ke depan'
+      : offsetPekan > 0
+        ? `Agenda ${offsetPekan} pekan lagi`
+        : `Agenda ${Math.abs(offsetPekan)} pekan lalu`;
 
   return (
     <section id="jadwal" className="lp-sec lp-jadwal">
@@ -97,12 +90,50 @@ export const JadwalSection: React.FC = () => {
 
           <div className="lp-agenda">
             <div className="lp-agenda-head">
-              <h3>Agenda 7 hari ke depan</h3>
-              <span className="muted">{total} kegiatan</span>
+              <div>
+                <h3>{judulRentang}</h3>
+                <span className="muted">{total} kegiatan</span>
+              </div>
+              <div className="lp-agenda-nav" aria-label="Navigasi pekan">
+                {offsetPekan !== 0 && (
+                  <button
+                    type="button"
+                    className="lp-nav-today"
+                    onClick={() => {
+                      setOffsetPekan(0);
+                      setPilih(null);
+                    }}
+                  >
+                    Hari ini
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="lp-nav-btn"
+                  aria-label="7 hari sebelumnya"
+                  onClick={() => {
+                    setOffsetPekan((p) => p - 1);
+                    setPilih(null);
+                  }}
+                >
+                  <Icon name="chevron-left" />
+                </button>
+                <button
+                  type="button"
+                  className="lp-nav-btn"
+                  aria-label="7 hari berikutnya"
+                  onClick={() => {
+                    setOffsetPekan((p) => p + 1);
+                    setPilih(null);
+                  }}
+                >
+                  <Icon name="chevron-right" />
+                </button>
+              </div>
             </div>
 
             <div className="lp-days" role="tablist" aria-label="Pilih hari">
-              {hari.map((h, i) => (
+              {hari.map((h) => (
                 <button
                   key={h.tgl}
                   type="button"
@@ -114,7 +145,7 @@ export const JadwalSection: React.FC = () => {
                     setBuka(null);
                   }}
                 >
-                  <small>{i === 0 ? 'Hari ini' : NAMA_HARI[h.d.getDay()].slice(0, 3)}</small>
+                  <small>{h.tgl === tglSekarang ? 'Hari ini' : NAMA_HARI[h.d.getDay()].slice(0, 3)}</small>
                   <b>{h.d.getDate()}</b>
                   <span className="lp-day-dots" aria-label={`${h.isi.length} kegiatan`}>
                     {h.isi.slice(0, 3).map((k) => (

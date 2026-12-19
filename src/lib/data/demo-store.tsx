@@ -12,7 +12,7 @@ import { SEED } from './demo-seed';
 import { DataContext, newId, type DataContextValue, type LoginResult, type RegisterResult, type SimpleResult } from './context';
 import type { DB, Profile } from './types';
 
-const STORAGE_KEY = 'gkj-mijen-mock-v1';
+const STORAGE_KEY = 'gkj-mijen-mock-v2';
 
 export function DemoDataProvider({ children }: { children: React.ReactNode }) {
   const [db, setDbState] = useState<DB>(SEED);

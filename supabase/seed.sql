@@ -70,43 +70,61 @@ on conflict (id_transaksi) do nothing;
 
 -- 4. Kegiatan
 insert into kegiatan (id_kegiatan, nama_kegiatan, tanggal, jam, lokasi, petugas) values
-  (md5('gkj-seed-k1')::uuid, 'Ibadah Minggu Pagi (Bahasa Jawa)', '2026-11-22', '06:30', 'Gedung Gereja GKJ Mijen', 'Pengkhotbah: Pdt. Daniel Kurniawan
-Pamuji: Bambang Sutrisno
+  (md5('gkj-seed-k1')::uuid, 'Gladi Bersih & Persiapan Natal', '2026-12-19', '16:00', 'Gedung Gereja GKJ Mijen', 'Koordinator: Maria Setyaningsih
 Pemusik: Yosua Adi Nugroho'),
-  (md5('gkj-seed-k2')::uuid, 'Ibadah Minggu Umum', '2026-11-22', '08:30', 'Gedung Gereja GKJ Mijen', 'Pengkhotbah: Pdt. Daniel Kurniawan
+  (md5('gkj-seed-k2')::uuid, 'Persekutuan Pemuda (Korempa)', '2026-12-19', '18:30', 'Ruang Serbaguna GKJ Mijen', 'Pemimpin: Maria Setyaningsih
+Pemusik: Yosua Adi Nugroho'),
+  (md5('gkj-seed-k3')::uuid, 'Ibadah Minggu Pepanthan Gempol', '2026-12-20', '06:30', 'Gereja GKJ Mijen Pepanthan Gempol', 'Pengkhotbah: Pnt. Paulus Santoso
+Liturgos: Hadi Susanto'),
+  (md5('gkj-seed-k4')::uuid, 'Ibadah Minggu (Adven IV)', '2026-12-20', '07:00', 'Gedung Gereja GKJ Mijen', 'Pengkhotbah: Pdt. Denny Irawan
 Liturgos: Agus Widodo
 Pemusik: Rina Sutrisno
 Paduan Suara: Komisi Pemuda'),
-  (md5('gkj-seed-k3')::uuid, 'Ibadah Minggu Sore', '2026-11-22', '17:00', 'Gedung Gereja GKJ Mijen', 'Pengkhotbah: Pnt. Paulus Santoso
-Liturgos: Lestari Handayani
-Pemusik: Yosua Adi Nugroho'),
-  (md5('gkj-seed-k4')::uuid, 'Persekutuan Doa Wilayah 1', '2026-11-19', '19:00', 'Rumah Kel. Sutrisno, Jl. Raya Mijen 14', 'Pemimpin: Bambang Sutrisno
-Renungan: Pdt. Daniel Kurniawan'),
-  (md5('gkj-seed-k5')::uuid, 'Latihan Paduan Suara', '2026-11-20', '19:00', 'Gedung Gereja GKJ Mijen', 'Pelatih: Rina Sutrisno
-Pemusik: Yosua Adi Nugroho'),
-  (md5('gkj-seed-k6')::uuid, 'Persekutuan Pemuda', '2026-11-21', '18:30', 'Ruang Serbaguna', 'Pemimpin: Maria Setyaningsih
-Pemusik: Yosua Adi Nugroho'),
-  (md5('gkj-seed-k7')::uuid, 'Sekolah Minggu', '2026-11-22', '08:30', 'Ruang Serbaguna', 'Guru: Lestari Handayani
+  (md5('gkj-seed-k5')::uuid, 'Ibadah Sekolah Minggu', '2026-12-20', '07:00', 'Ruang Serbaguna GKJ Mijen', 'Guru: Lestari Handayani
 Guru: Natalia Putri Santoso'),
-  (md5('gkj-seed-k8')::uuid, 'Rapat Majelis', '2026-11-25', '19:00', 'Ruang Konsistori', 'Pemimpin: Pdt. Daniel Kurniawan
+  (md5('gkj-seed-k6')::uuid, 'Ibadah Minggu Pepanthan Ngesrep', '2026-12-20', '07:00', 'Gereja GKJ Mijen Pepanthan Ngesrep', 'Pengkhotbah: Pnt. Bambang Sutrisno
+Liturgos: Theresia Murni'),
+  (md5('gkj-seed-k7')::uuid, 'Latihan Paduan Suara Natal', '2026-12-22', '19:00', 'Gedung Gereja GKJ Mijen', 'Pelatih: Rina Sutrisno
+Pemusik: Yosua Adi Nugroho'),
+  (md5('gkj-seed-k8')::uuid, 'Rapat Majelis & Panitia Natal', '2026-12-23', '19:00', 'Ruang Konsistori GKJ Mijen', 'Pemimpin: Pdt. Denny Irawan
 Notulis: Yohanes Prasetyo'),
-  (md5('gkj-seed-k9')::uuid, 'Persekutuan Doa Wilayah 3', '2026-11-26', '19:00', 'Rumah Kel. Santoso, Wonoplumbon', 'Pemimpin: Paulus Santoso
-Renungan: Pdt. Daniel Kurniawan'),
-  (md5('gkj-seed-k10')::uuid, 'Latihan Drama Natal', '2026-11-28', '15:00', 'Ruang Serbaguna', 'Sutradara: Maria Setyaningsih'),
-  (md5('gkj-seed-k11')::uuid, 'Ibadah Minggu Umum', '2026-11-15', '08:30', 'Gedung Gereja GKJ Mijen', 'Pengkhotbah: Pdt. Daniel Kurniawan
-Liturgos: Bambang Sutrisno'),
-  (md5('gkj-seed-k12')::uuid, 'Ibadah Minggu Umum', '2026-11-29', '08:30', 'Gedung Gereja GKJ Mijen', 'Pengkhotbah: Pdt. Tamu (GKJ Ngaliyan)
-Liturgos: Agus Widodo')
-on conflict (id_kegiatan) do nothing;
+  (md5('gkj-seed-k9')::uuid, 'Ibadah Malam Natal', '2026-12-24', '18:00', 'Gedung Gereja GKJ Mijen', 'Pengkhotbah: Pdt. Denny Irawan
+Liturgos: Agus Widodo
+Pemusik: Rina Sutrisno
+Paduan Suara: Gabungan GKJ Mijen'),
+  (md5('gkj-seed-k10')::uuid, 'Ibadah Natal Pepanthan Gempol', '2026-12-25', '06:30', 'Gereja GKJ Mijen Pepanthan Gempol', 'Pengkhotbah: Pnt. Paulus Santoso
+Liturgos: Hadi Susanto'),
+  (md5('gkj-seed-k11')::uuid, 'Ibadah Hari Raya Natal', '2026-12-25', '07:00', 'Gedung Gereja GKJ Mijen', 'Pengkhotbah: Pdt. Denny Irawan
+Liturgos: Bambang Sutrisno
+Pemusik: Yosua Adi Nugroho
+Paduan Suara: Komisi Dewasa'),
+  (md5('gkj-seed-k12')::uuid, 'Ibadah Natal Pepanthan Ngesrep', '2026-12-25', '07:00', 'Gereja GKJ Mijen Pepanthan Ngesrep', 'Pengkhotbah: Pnt. Yohanes Prasetyo
+Liturgos: Theresia Murni'),
+  (md5('gkj-seed-k13')::uuid, 'Ibadah Minggu & Perayaan Natal', '2026-12-27', '07:00', 'Gedung Gereja GKJ Mijen', 'Pengkhotbah: Pdt. Denny Irawan
+Liturgos: Lestari Handayani
+Pemusik: Rina Sutrisno
+Drama Natal: Komisi Pemuda'),
+  (md5('gkj-seed-k14')::uuid, 'Perayaan Natal Sekolah Minggu', '2026-12-27', '09:30', 'Ruang Serbaguna GKJ Mijen', 'Koordinator: Lestari Handayani
+Guru: Natalia Putri Santoso')
+on conflict (id_kegiatan) do update set
+  nama_kegiatan = excluded.nama_kegiatan,
+  tanggal = excluded.tanggal,
+  jam = excluded.jam,
+  lokasi = excluded.lokasi,
+  petugas = excluded.petugas;
 
 -- 5. Warta
 insert into warta (id_warta, judul, isi, status, tanggal_terbit) values
-  (md5('gkj-seed-w1')::uuid, 'Warta Jemaat Minggu, 22 November 2026', '<h3>Pokok Doa</h3><ul><li>Jemaat yang sedang sakit: Ibu Sri Rahayu.</li><li>Persiapan perayaan Natal 2026.</li></ul><h3>Pengumuman</h3><p>Persekutuan Doa Wilayah 3 diadakan Kamis, 26 November 2026 pukul 19.00 di rumah Kel. Santoso.</p>', 'draf', null),
-  (md5('gkj-seed-w2')::uuid, 'Warta Jemaat Minggu, 15 November 2026', '<h3>Pengumuman</h3><p>Persembahan Minggu lalu sebesar <b>Rp 4.980.000</b>. Terima kasih atas kesetiaan jemaat.</p><p>Latihan paduan suara setiap Jumat pukul 19.00.</p>', 'terbit', '2026-11-14'),
-  (md5('gkj-seed-w3')::uuid, 'Undangan Persiapan Perayaan Natal 2026', '<p>Seluruh komisi diundang dalam rapat persiapan Natal pada Sabtu, 21 November 2026 pukul 16.00 di Ruang Serbaguna.</p>', 'terbit', '2026-11-12'),
-  (md5('gkj-seed-w4')::uuid, 'Laporan Persembahan Bulan Oktober 2026', '<p>Total pemasukan bulan Oktober sebesar Rp 34.545.000 dan pengeluaran Rp 7.150.000. Rincian dapat dilihat di papan pengumuman.</p>', 'terbit', '2026-11-06'),
-  (md5('gkj-seed-w5')::uuid, 'Warta Jemaat Minggu, 8 November 2026', '<p>Ibadah Perjamuan Kudus akan dilaksanakan pada Minggu, 6 Desember 2026.</p>', 'terbit', '2026-11-07'),
+  (md5('gkj-seed-w1')::uuid, 'Rangkaian Ibadah & Perayaan Natal 2026', '<h3>Jadwal Natal GKJ Mijen</h3><ul><li><b>Kamis, 24 Desember 2026 (18.00 WIB)</b>: Ibadah Malam Natal di Gedung Gereja GKJ Mijen.</li><li><b>Jumat, 25 Desember 2026 (07.00 WIB)</b>: Ibadah Hari Raya Natal di Gedung Gereja GKJ Mijen, Pepanthan Ngesrep (07.00), dan Pepanthan Gempol (06.30).</li><li><b>Minggu, 27 Desember 2026 (07.00 WIB)</b>: Ibadah Minggu &amp; Perayaan Natal Jemaat, dilanjutkan Natal Sekolah Minggu pukul 09.30 WIB.</li></ul>', 'terbit', '2026-12-19'),
+  (md5('gkj-seed-w2')::uuid, 'Warta Jemaat Minggu, 20 Desember 2026', '<h3>Pokok Doa</h3><ul><li>Jemaat yang sedang sakit: Ibu Sri Rahayu.</li><li>Kelancaran seluruh rangkaian Ibadah Natal 24, 25, dan 27 Desember 2026.</li></ul><h3>Pengumuman</h3><p>Latihan akhir Paduan Suara Natal diadakan Selasa, 22 Desember 2026 pukul 19.00 WIB di Gedung Gereja.</p>', 'terbit', '2026-12-19'),
+  (md5('gkj-seed-w3')::uuid, 'Undangan Gladi Bersih Natal 2026', '<p>Seluruh petugas ibadah, paduan suara, dan panitia diundang mengikuti gladi bersih Natal pada Sabtu, 19 Desember 2026 pukul 16.00 WIB di Gedung Gereja GKJ Mijen.</p>', 'terbit', '2026-12-16'),
+  (md5('gkj-seed-w4')::uuid, 'Laporan Persembahan Bulan November 2026', '<p>Total pemasukan bulan November sebesar Rp 34.545.000 dan pengeluaran Rp 7.150.000. Rincian dapat dilihat di papan pengumuman.</p>', 'terbit', '2026-12-06'),
+  (md5('gkj-seed-w5')::uuid, 'Warta Jemaat Minggu, 13 Desember 2026', '<p>Terima kasih atas partisipasi seluruh jemaat dalam aksi diakonia menyambut Natal 2026.</p>', 'terbit', '2026-12-12'),
   (md5('gkj-seed-w6')::uuid, 'Pendaftaran Katekisasi Sidi Angkatan 2027', '<p>Pendaftaran katekisasi sidi dibuka hingga 31 Desember 2026. Silakan menghubungi sekretariat gereja.</p>', 'draf', null),
-  (md5('gkj-seed-w7')::uuid, 'Warta Jemaat Minggu, 1 November 2026', '<p>Selamat datang kepada jemaat dan tamu yang beribadah bersama kami.</p>', 'terbit', '2026-10-31'),
-  (md5('gkj-seed-w8')::uuid, 'Kerja Bakti Bersih Gereja', '<p>Kerja bakti membersihkan lingkungan gereja pada Sabtu, 24 Oktober 2026 pukul 07.00.</p>', 'terbit', '2026-10-24')
-on conflict (id_warta) do nothing;
+  (md5('gkj-seed-w7')::uuid, 'Warta Jemaat Minggu, 6 Desember 2026', '<p>Selamat datang kepada jemaat dan tamu yang beribadah bersama kami.</p>', 'terbit', '2026-12-05'),
+  (md5('gkj-seed-w8')::uuid, 'Kerja Bakti Bersih Gereja Menyambut Natal', '<p>Kerja bakti membersihkan lingkungan gereja dan pemasangan dekorasi Natal telah terlaksana dengan baik.</p>', 'terbit', '2026-12-01')
+on conflict (id_warta) do update set
+  judul = excluded.judul,
+  isi = excluded.isi,
+  status = excluded.status,
+  tanggal_terbit = excluded.tanggal_terbit;
