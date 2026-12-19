@@ -69,7 +69,7 @@ export const MISI = {
  * atau biarkan null untuk menampilkan foto kosong (siluet).
  */
 export const PENDETA = {
-  nama: 'Pdt. Denny Irawan',
+  nama: 'Pdt. Denny Irawan, S.Si.Teol',
   peran: 'Pendeta Jemaat GKJ Mijen',
   foto: '/images/pdt-denny-irawan.jpg' as string | null,
   keterangan: 'Melayani pemberitaan Firman, penggembalaan, dan pendampingan jemaat GKJ Mijen Semarang.',

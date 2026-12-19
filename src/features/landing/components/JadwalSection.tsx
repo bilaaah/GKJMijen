@@ -1,13 +1,15 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon, Modal } from '@/components/common';
 import { useData, type Kegiatan } from '@/lib/data';
 import { useNow } from '@/hooks/useInView';
-import { NAMA_HARI, formatHariTanggal, formatJam } from '@/utils/formatters';
+import { formatHariTanggal, formatJam } from '@/utils/formatters';
 import { IBADAH_RUTIN } from '../content';
 
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+const byDateTime = (a: Kegiatan, b: Kegiatan) => (a.tanggal + a.jam).localeCompare(b.tanggal + b.jam);
 
 /** "Peran: Nama" per baris → [{peran, nama}] */
 const bacaPetugas = (s: string) =>
@@ -20,43 +22,47 @@ const bacaPetugas = (s: string) =>
 export const JadwalSection: React.FC = () => {
   const { db } = useData();
   const now = useNow(60000);
-  const [offsetPekan, setOffsetPekan] = useState(0);
-  const [pilih, setPilih] = useState<string | null>(null);
-  const [buka, setBuka] = useState<string | null>(null);
+  const [indeks, setIndeks] = useState(0);
+  const [jeda, setJeda] = useState(false);
   const [poster, setPoster] = useState<Kegiatan | null>(null);
+  const sentuhX = useRef<number | null>(null);
 
   const tglSekarang = useMemo(() => (now ? iso(now) : ''), [now]);
 
-  // 7 hari dimulai dari hari ini (+ geser pekan bila pengguna menekan tombol navigasi)
-  const hari = useMemo(() => {
-    if (!now) return [];
-    const tanggalMulai = new Date(now);
-    tanggalMulai.setDate(tanggalMulai.getDate() + offsetPekan * 7);
+  // Ambil kegiatan hari ini ke depan; jika belum ada, tampilkan kegiatan terbaru agar tidak kosong
+  const daftar = useMemo(() => {
+    if (!db.kegiatan.length) return [];
+    const mendatang = tglSekarang
+      ? db.kegiatan.filter((k) => k.tanggal >= tglSekarang).sort(byDateTime)
+      : [...db.kegiatan].sort(byDateTime);
+    if (mendatang.length > 0) return mendatang;
+    return [...db.kegiatan].sort(byDateTime).slice(-5).reverse();
+  }, [db.kegiatan, tglSekarang]);
 
-    return Array.from({ length: 7 }, (_, i) => {
-      const d = new Date(tanggalMulai);
-      d.setDate(d.getDate() + i);
-      const tgl = iso(d);
-      return { tgl, d, isi: db.kegiatan.filter((k) => k.tanggal === tgl).sort((a, b) => a.jam.localeCompare(b.jam)) };
-    });
-  }, [db.kegiatan, now, offsetPekan]);
+  const total = daftar.length;
+  const posisi = total > 0 ? indeks % total : 0;
+  const aktif = daftar[posisi] ?? null;
 
-  // Pilih otomatis hari pertama yang ada kegiatannya tiap kali rentang hari berubah
+  // Reset indeks bila jumlah kegiatan berubah
   useEffect(() => {
-    if (!hari.length) return;
-    if (pilih && hari.some((h) => h.tgl === pilih)) return;
-    setPilih((hari.find((h) => h.isi.length) ?? hari[0]).tgl);
-    setBuka(null);
-  }, [hari, pilih]);
+    if (indeks >= total && total > 0) setIndeks(0);
+  }, [indeks, total]);
 
-  const aktif = hari.find((h) => h.tgl === pilih);
-  const total = hari.reduce((n, h) => n + h.isi.length, 0);
-  const judulRentang =
-    offsetPekan === 0
-      ? 'Agenda 7 hari ke depan'
-      : offsetPekan > 0
-        ? `Agenda ${offsetPekan} pekan lagi`
-        : `Agenda ${Math.abs(offsetPekan)} pekan lalu`;
+  // Auto-slide lembut setiap 7 detik (berhenti saat kursor di atas kartu atau modal poster terbuka)
+  useEffect(() => {
+    if (total <= 1 || jeda || poster) return;
+    const t = setInterval(() => {
+      setIndeks((i) => (i + 1) % total);
+    }, 7000);
+    return () => clearInterval(t);
+  }, [total, jeda, poster]);
+
+  const geser = (arah: number) => {
+    if (total <= 1) return;
+    setIndeks((i) => (i + arah + total) % total);
+  };
+
+  const petugas = aktif ? bacaPetugas(aktif.petugas) : [];
 
   return (
     <section id="jadwal" className="lp-sec lp-jadwal">
@@ -88,125 +94,127 @@ export const JadwalSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="lp-agenda">
+          <div
+            className="lp-agenda lp-slide-box"
+            onMouseEnter={() => setJeda(true)}
+            onMouseLeave={() => setJeda(false)}
+            onTouchStart={(e) => {
+              sentuhX.current = e.touches[0]?.clientX ?? null;
+            }}
+            onTouchEnd={(e) => {
+              if (sentuhX.current === null) return;
+              const dx = (e.changedTouches[0]?.clientX ?? 0) - sentuhX.current;
+              sentuhX.current = null;
+              if (Math.abs(dx) > 40) geser(dx < 0 ? 1 : -1);
+            }}
+          >
             <div className="lp-agenda-head">
               <div>
-                <h3>{judulRentang}</h3>
-                <span className="muted">{total} kegiatan</span>
+                <h3>Kegiatan Mendatang</h3>
+                <span className="muted">
+                  {total > 0 ? `${posisi + 1} dari ${total} kegiatan` : 'Belum ada kegiatan'}
+                </span>
               </div>
-              <div className="lp-agenda-nav" aria-label="Navigasi pekan">
-                {offsetPekan !== 0 && (
-                  <button
-                    type="button"
-                    className="lp-nav-today"
-                    onClick={() => {
-                      setOffsetPekan(0);
-                      setPilih(null);
-                    }}
-                  >
-                    Hari ini
+              {total > 1 && (
+                <div className="lp-agenda-nav" aria-label="Navigasi kegiatan">
+                  <button type="button" className="lp-nav-btn" aria-label="Kegiatan sebelumnya" onClick={() => geser(-1)}>
+                    <Icon name="chevron-left" />
                   </button>
-                )}
-                <button
-                  type="button"
-                  className="lp-nav-btn"
-                  aria-label="7 hari sebelumnya"
-                  onClick={() => {
-                    setOffsetPekan((p) => p - 1);
-                    setPilih(null);
-                  }}
-                >
-                  <Icon name="chevron-left" />
-                </button>
-                <button
-                  type="button"
-                  className="lp-nav-btn"
-                  aria-label="7 hari berikutnya"
-                  onClick={() => {
-                    setOffsetPekan((p) => p + 1);
-                    setPilih(null);
-                  }}
-                >
-                  <Icon name="chevron-right" />
-                </button>
-              </div>
-            </div>
-
-            <div className="lp-days" role="tablist" aria-label="Pilih hari">
-              {hari.map((h) => (
-                <button
-                  key={h.tgl}
-                  type="button"
-                  role="tab"
-                  aria-selected={pilih === h.tgl}
-                  className={`lp-day ${pilih === h.tgl ? 'on' : ''} ${h.isi.length ? 'has' : ''}`}
-                  onClick={() => {
-                    setPilih(h.tgl);
-                    setBuka(null);
-                  }}
-                >
-                  <small>{h.tgl === tglSekarang ? 'Hari ini' : NAMA_HARI[h.d.getDay()].slice(0, 3)}</small>
-                  <b>{h.d.getDate()}</b>
-                  <span className="lp-day-dots" aria-label={`${h.isi.length} kegiatan`}>
-                    {h.isi.slice(0, 3).map((k) => (
-                      <i key={k.id} />
-                    ))}
-                  </span>
-                </button>
-              ))}
-            </div>
-
-            <div className="lp-agenda-list" role="tabpanel">
-              {aktif && <p className="lp-agenda-date">{formatHariTanggal(aktif.tgl)}</p>}
-              {aktif && aktif.isi.length === 0 && (
-                <div className="lp-agenda-empty">
-                  <Icon name="cup-hot" />
-                  <span>Tidak ada kegiatan pada hari ini. Pilih hari lain di atas.</span>
+                  <button type="button" className="lp-nav-btn" aria-label="Kegiatan berikutnya" onClick={() => geser(1)}>
+                    <Icon name="chevron-right" />
+                  </button>
                 </div>
               )}
-              {aktif?.isi.map((k) => {
-                const isOpen = buka === k.id;
-                const petugas = bacaPetugas(k.petugas);
-                return (
-                  <article key={k.id} className={`lp-ev ${isOpen ? 'open' : ''} ${/ibadah/i.test(k.nama_kegiatan) ? 'ibadah' : ''}`}>
-                    <button type="button" className="lp-ev-head" onClick={() => setBuka(isOpen ? null : k.id)} aria-expanded={isOpen}>
-                      <span className="lp-ev-time">{formatJam(k.jam)}</span>
-                      <span className="lp-ev-tx">
-                        <b>{k.nama_kegiatan}</b>
-                        <small>
-                          <Icon name="geo-alt" /> {k.lokasi}
-                        </small>
-                      </span>
-                      <Icon name="chevron-down" className="lp-ev-chev" />
-                    </button>
-                    <div className="lp-ev-body" hidden={!isOpen}>
-                      {petugas.length > 0 ? (
-                        <dl>
-                          {petugas.map((p, i) => (
-                            <div key={i}>
-                              <dt>{p.peran}</dt>
-                              <dd>{p.nama}</dd>
-                            </div>
-                          ))}
-                        </dl>
-                      ) : (
-                        <p className="muted">Petugas belum diumumkan.</p>
-                      )}
-                      {k.url_poster && (
-                        <button type="button" className="btn btn-outline-primary btn-sm" onClick={() => setPoster(k)}>
-                          <Icon name="image" /> Lihat poster
-                        </button>
-                      )}
-                    </div>
-                  </article>
-                );
-              })}
             </div>
+
+            {!aktif ? (
+              <div className="lp-agenda-empty">
+                <Icon name="calendar3" />
+                <span>Belum ada jadwal kegiatan mendatang.</span>
+              </div>
+            ) : (
+              <article key={aktif.id} className="lp-slide-card">
+                {aktif.url_poster ? (
+                  <button
+                    type="button"
+                    className="lp-slide-poster"
+                    onClick={() => setPoster(aktif)}
+                    aria-label={`Perbesar poster ${aktif.nama_kegiatan}`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={aktif.url_poster} alt={`Poster ${aktif.nama_kegiatan}`} />
+                    <span className="lp-slide-zoom">
+                      <Icon name="arrows-fullscreen" /> Perbesar poster
+                    </span>
+                  </button>
+                ) : (
+                  <div className={`lp-slide-fallback ${/ibadah|natal/i.test(aktif.nama_kegiatan) ? 'ibadah' : ''}`}>
+                    <span className="lp-slide-eyebrow">GKJ Mijen Semarang</span>
+                    <h4>{aktif.nama_kegiatan}</h4>
+                    <p>
+                      {formatHariTanggal(aktif.tanggal)} · {formatJam(aktif.jam)} WIB
+                    </p>
+                  </div>
+                )}
+
+                <div className="lp-slide-info">
+                  <div className="lp-slide-meta">
+                    <span className="lp-slide-date">
+                      <Icon name="calendar3" /> {formatHariTanggal(aktif.tanggal)}
+                    </span>
+                    <span className="lp-slide-time">
+                      <Icon name="clock" /> {formatJam(aktif.jam)} WIB
+                    </span>
+                  </div>
+                  <h4 className="lp-slide-title">{aktif.nama_kegiatan}</h4>
+                  <p className="lp-slide-loc">
+                    <Icon name="geo-alt" /> {aktif.lokasi}
+                  </p>
+
+                  <div className="lp-slide-petugas">
+                    <span className="lp-slide-petugas-label">Petugas</span>
+                    {petugas.length > 0 ? (
+                      <dl>
+                        {petugas.map((p, i) => (
+                          <div key={i}>
+                            <dt>{p.peran}</dt>
+                            <dd>{p.nama}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    ) : (
+                      <p className="muted">Petugas belum diumumkan.</p>
+                    )}
+                  </div>
+                </div>
+              </article>
+            )}
+
+            {total > 1 && (
+              <div className="lp-slide-dots" role="tablist" aria-label="Pilih kegiatan">
+                {daftar.map((k, i) => (
+                  <button
+                    key={k.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={i === posisi}
+                    aria-label={k.nama_kegiatan}
+                    className={`lp-slide-dot ${i === posisi ? 'on' : ''}`}
+                    onClick={() => setIndeks(i)}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>
 
-      <Modal isOpen={!!poster} onClose={() => setPoster(null)} title={poster?.nama_kegiatan} subtitle={poster ? `${formatHariTanggal(poster.tanggal)} · ${formatJam(poster.jam)}` : ''}>
+      <Modal
+        isOpen={!!poster}
+        onClose={() => setPoster(null)}
+        title={poster?.nama_kegiatan}
+        subtitle={poster ? `${formatHariTanggal(poster.tanggal)} · ${formatJam(poster.jam)} WIB` : ''}
+      >
         {poster && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={poster.url_poster} alt={`Poster ${poster.nama_kegiatan}`} className="poster-view" />
